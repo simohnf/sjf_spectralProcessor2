@@ -43,13 +43,12 @@ namespace sjf::plugin_processor_config
             using namespace sjf::helpers::processor_sequence;
             using SFC = SubFactoryConfig;
 
-
-            auto factory = processor.createParameters   ("FX", "FX",
-                                                                    SFC{"InGain", "Input Gain"},
-                                                                    SFC{"Spect", "Spectral Processor"},
-                                                                    SFC{"Limiter", "Limiter"},
-                                                                    SFC{"OutGain", "Output Gain"}
-                                                            );
+            auto factory = processor.createParameters ("FX", "FX",
+                    SFC{"InGain", "Input Gain"},
+                    SFC{"Spect", "Spectral Processor"},
+                    SFC{"Limiter", "Limiter"},
+                    SFC{"OutGain", "Output Gain"}
+                );
 
             groupMetadata = std::make_unique<sjf::helpers::ParameterFactory::GroupMetadata>( helpers::ParameterFactory::createMetadataTree(*factory));
             layout.add(std::move(factory->getAudioProcessorParameterGroup()));
@@ -98,10 +97,8 @@ namespace sjf::plugin_processor_config
             return false;
 
         // This checks if the input layout matches the output layout
-        #if ! JucePlugin_IsSynth
         if (layouts.getMainOutputChannelSet() != layouts.getMainInputChannelSet())
             return false;
-        #endif
 
         return true;
         #endif
